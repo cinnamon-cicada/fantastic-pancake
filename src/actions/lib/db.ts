@@ -1,5 +1,5 @@
 import { createClient } from './supabase'
-import type { Resume, TemplateBox, LinkGroup, Box } from '@/types'
+import type { Resume, TemplateBox, LinkGroup, Box } from '@/actions/types'
 import { now } from './utils'
 
 export * from './db.fake'

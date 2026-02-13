@@ -2,8 +2,8 @@
 
 import { Type, Image as ImageIcon, Link2, MousePointer } from 'lucide-react'
 import { useApp } from '@/hooks/useAppState'
-import type { ToolMode } from '@/types'
-import { cn } from '@/lib/utils'
+import type { ToolMode } from '@/actions/types'
+import { cn } from '@/actions/lib/utils'
 
 const tools: { mode: ToolMode; icon: React.ReactNode; label: string }[] = [
   { mode: 'select',  icon: <MousePointer size={15} />,  label: 'Select' },

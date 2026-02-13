@@ -2,8 +2,8 @@
 
 import { useRef, useState, useCallback, useEffect } from 'react'
 import { X, Link2, Unlink } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import type { Box } from '@/types'
+import { cn } from '@/actions/lib/utils'
+import type { Box } from '@/actions/types'
 
 interface BoxProps {
   box: Box

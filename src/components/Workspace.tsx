@@ -1,9 +1,9 @@
 'use client'
 
-import Header from '@/components/layout/Header'
-import TemplatePanel from '@/components/template/TemplatePanel'
-import ResumeGrid from '@/components/resume/ResumeGrid'
-import FAQButton from '@/components/layout/FAQButton'
+import Header from '@/components/Header'
+import TemplatePanel from '@/components/TemplatePanel'
+import ResumeGrid from '@/components/ResumeGrid'
+import FAQButton from '@/components/FAQ'
 
 export default function Workspace() {
   return (

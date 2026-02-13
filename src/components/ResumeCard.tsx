@@ -3,9 +3,9 @@
 import { useCallback, useState } from 'react'
 import { X, ChevronDown, ChevronUp, Pencil, Check } from 'lucide-react'
 import { useApp } from '@/hooks/useAppState'
-import BoxComponent from '@/components/ui/BoxComponent'
-import { cn } from '@/lib/utils'
-import type { Resume } from '@/types'
+import BoxComponent from '@/components/PopupBox'
+import { cn } from '@/actions/lib/utils'
+import type { Resume } from '@/actions/types'
 
 interface ResumeCardProps {
   resume: Resume

@@ -1,9 +1,9 @@
 'use client'
 
 import React, { createContext, useContext, useReducer, useCallback } from 'react'
-import type { Resume, TemplateBox, LinkGroup, ToolMode, Box } from '@/types'
-import { generateId, now } from '@/lib/utils'
-import * as db from '@/lib/db'
+import type { Resume, TemplateBox, LinkGroup, ToolMode, Box } from '@/actions/types'
+import { generateId, now } from '@/actions/lib/utils'
+import * as db from '@/actions/lib/db'
 
 // ─── State ───────────────────────────────────────────────────────────────────
 

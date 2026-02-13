@@ -2,8 +2,8 @@
 
 import { useCallback } from 'react'
 import { useApp } from '@/hooks/useAppState'
-import BoxComponent from '@/components/ui/BoxComponent'
-import { cn } from '@/lib/utils'
+import BoxComponent from '@/components/PopupBox'
+import { cn } from '@/actions/lib/utils'
 
 export default function TemplatePanel() {
   const { state, addTemplateBox, updateTemplateBox, removeTemplateBox, setHighlightedLinkGroup, setDraggedTemplateBox, selectBox, clearSelection } = useApp()

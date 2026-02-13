@@ -5,7 +5,7 @@
  * development). Swap back to db.ts by changing the import in db.ts.
  */
 
-import type { Resume, TemplateBox, LinkGroup } from '@/types'
+import type { Resume, TemplateBox, LinkGroup } from '@/actions/types'
 import { generateId, now } from './utils'
 
 // ─── Store ────────────────────────────────────────────────────────────────────

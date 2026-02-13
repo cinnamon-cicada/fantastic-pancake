@@ -1,7 +1,7 @@
-import * as db from '@/lib/db'
+import * as db from '@/actions/lib/db'
 import { AppProvider } from '@/hooks/useAppState'
-import Workspace from '@/components/layout/Workspace'
-import type { TemplateBox } from '@/types'
+import Workspace from '@/components/Workspace'
+import type { TemplateBox } from '@/actions/types'
 
 // While using the fake DB, we use a fixed demo user.
 // When you switch to Supabase, replace this with:
