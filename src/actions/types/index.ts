@@ -1,6 +1,8 @@
 // ─── Box Types ───────────────────────────────────────────────────────────────
 
-export type BoxType = 'text' | 'image'
+export type BoxType = 'text' | 'image' | 'graphic'
+
+export type GraphicShape = 'line' | 'dotted-line' | 'rect-frame' | 'rect-filled'
 
 export interface Position {
   x: number
@@ -16,13 +18,15 @@ export interface Size {
 export interface Box {
   id: string
   type: BoxType
-  // Content
-  content: string        // text content or image URL
+  // Content: text string, image URL, or GraphicShape name
+  content: string
   // Layout within its parent resume/template
   position: Position
   size: Size
+  // Transform
+  rotation: number   // degrees, default 0
   // Linking
-  linkGroupId: string | null  // if non-null, this box is linked to a group
+  linkGroupId: string | null
   // Meta
   createdAt: string
   updatedAt: string
@@ -68,7 +72,7 @@ export interface LinkGroup {
 
 // ─── UI State ─────────────────────────────────────────────────────────────────
 
-export type ToolMode = 'select' | 'text' | 'image' | 'link'
+export type ToolMode = 'select' | 'text' | 'image' | 'link' | 'graphic'
 
 export interface AppState {
   toolMode: ToolMode

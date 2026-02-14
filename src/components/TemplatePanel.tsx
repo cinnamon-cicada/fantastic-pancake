@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react'
 import { useApp } from '@/hooks/useAppState'
-import BoxComponent from '@/components/PopupBox'
+import BoxComponent from '@/components/InputComponent'
 import { cn } from '@/actions/lib/utils'
 
 export default function TemplatePanel() {

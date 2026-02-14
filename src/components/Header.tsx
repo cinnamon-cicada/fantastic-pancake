@@ -1,19 +1,43 @@
 'use client'
 
-import { Type, Image as ImageIcon, Link2, MousePointer } from 'lucide-react'
+import { useState } from 'react'
+import { Type, Image as ImageIcon, Link2, MousePointer, Shapes } from 'lucide-react'
 import { useApp } from '@/hooks/useAppState'
 import type { ToolMode } from '@/actions/types'
 import { cn } from '@/actions/lib/utils'
+import GraphicPicker from '@/components/GraphicPicker'
 
 const tools: { mode: ToolMode; icon: React.ReactNode; label: string }[] = [
-  { mode: 'select',  icon: <MousePointer size={15} />,  label: 'Select' },
-  { mode: 'text',   icon: <Type size={15} />,           label: 'Text box' },
-  { mode: 'image',  icon: <ImageIcon size={15} />,      label: 'Image box' },
-  { mode: 'link',   icon: <Link2 size={15} />,          label: 'Link boxes' },
+  { mode: 'select',  icon: <MousePointer size={15} />, label: 'Select' },
+  { mode: 'text',    icon: <Type size={15} />,          label: 'Text box' },
+  { mode: 'image',   icon: <ImageIcon size={15} />,     label: 'Image box' },
+  { mode: 'graphic', icon: <Shapes size={15} />,        label: 'Graphics' },
+  { mode: 'link',    icon: <Link2 size={15} />,         label: 'Link boxes' },
 ]
 
-export default function Header() {
+interface HeaderProps {
+  onGraphicPick?: (shape: GraphicShape) => void
+}
+
+export default function Header({ onGraphicPick }: HeaderProps) {
   const { state, setTool } = useApp()
+  const [pickerOpen, setPickerOpen] = useState(false)
+
+  const handleToolClick = (mode: ToolMode) => {
+    setTool(mode)
+    if (mode === 'graphic') {
+      setPickerOpen(prev => !prev)
+    } else {
+      setPickerOpen(false)
+    }
+  }
+
+  const handlePick = (shape: GraphicShape) => {
+    onGraphicPick?.(shape)
+    setPickerOpen(false)
+    // Stay in graphic mode so user can place multiple; switch back to select after placement
+    setTool('select')
+  }
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E8E8E8]" style={{ height: 56 }}>
@@ -32,12 +56,12 @@ export default function Header() {
           </span>
 
           {/* Tools bar */}
-          <div className="flex items-center gap-0.5 bg-[#F5F5F5] rounded-lg p-0.5">
+          <div className="relative flex items-center gap-0.5 bg-[#F5F5F5] rounded-lg p-0.5">
             {tools.map(tool => (
               <button
                 key={tool.mode}
                 title={tool.label}
-                onClick={() => setTool(tool.mode)}
+                onClick={() => handleToolClick(tool.mode)}
                 className={cn(
                   'flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all duration-150',
                   state.toolMode === tool.mode
@@ -49,6 +73,14 @@ export default function Header() {
                 <span className="hidden sm:inline">{tool.label}</span>
               </button>
             ))}
+
+            {/* Graphic picker dropdown */}
+            {pickerOpen && (
+              <GraphicPicker
+                onPick={handlePick}
+                onClose={() => setPickerOpen(false)}
+              />
+            )}
           </div>
         </div>
 

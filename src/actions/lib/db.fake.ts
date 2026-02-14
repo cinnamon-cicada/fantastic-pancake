@@ -44,6 +44,7 @@ function seed() {
         linkedResumeIds: [],
         createdAt: now(),
         updatedAt: now(),
+        rotation: 0,
       },
       {
         id: 'tbox-2',
@@ -55,6 +56,7 @@ function seed() {
         linkedResumeIds: [],
         createdAt: now(),
         updatedAt: now(),
+        rotation: 0,
       },
     ],
     created_at: now(),

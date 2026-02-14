@@ -1,7 +1,7 @@
 'use client'
 
 import React, { createContext, useContext, useReducer, useCallback } from 'react'
-import type { Resume, TemplateBox, LinkGroup, ToolMode, Box } from '@/actions/types'
+import type { Resume, TemplateBox, LinkGroup, ToolMode, Box, GraphicShape } from '@/actions/types'
 import { generateId, now } from '@/actions/lib/utils'
 import * as db from '@/actions/lib/db'
 
@@ -189,6 +189,7 @@ interface AppContextValue {
   updateResume: (resumeId: string, updates: Partial<Pick<Resume, 'title' | 'boxes'>>) => Promise<void>
   removeResume: (resumeId: string) => Promise<void>
   addBoxToResume: (resumeId: string, type: 'text' | 'image') => Promise<void>
+  addGraphicToResume: (resumeId: string, shape: GraphicShape) => Promise<void>
   updateBoxInResume: (resumeId: string, boxId: string, updates: Partial<Box>) => Promise<void>
   removeBoxFromResume: (resumeId: string, boxId: string) => Promise<void>
   // Linking
@@ -243,6 +244,7 @@ export function AppProvider({ children, userId, initialTemplate, initialResumes,
       content: type === 'text' ? 'New section' : '',
       position: { x: 16, y: (state.template?.boxes.length ?? 0) * 80 + 16 },
       size: { width: 280, height: type === 'text' ? 60 : 120 },
+      rotation: 0,
       linkGroupId: null,
       linkedResumeIds: [],
       createdAt: now(),
@@ -336,6 +338,26 @@ export function AppProvider({ children, userId, initialTemplate, initialResumes,
       content: type === 'text' ? 'New text' : '',
       position: { x: 16, y: resume.boxes.length * 80 + 16 },
       size: { width: 280, height: type === 'text' ? 60 : 120 },
+      rotation: 0,
+      linkGroupId: null,
+      createdAt: now(),
+      updatedAt: now(),
+    }
+    const newBoxes = [...resume.boxes, box]
+    dispatch({ type: 'UPDATE_RESUME', resumeId, updates: { boxes: newBoxes } })
+    await db.updateResume(resumeId, { boxes: newBoxes })
+  }, [state.resumes])
+
+  const addGraphicToResume = useCallback(async (resumeId: string, shape: GraphicShape) => {
+    const resume = state.resumes.find(r => r.id === resumeId)
+    if (!resume) return
+    const box: Box = {
+      id: generateId(),
+      type: 'graphic',
+      content: shape,
+      position: { x: 40, y: 40 },
+      size: { width: shape.includes('line') ? 200 : 160, height: shape.includes('line') ? 20 : 80 },
+      rotation: 0,
       linkGroupId: null,
       createdAt: now(),
       updatedAt: now(),
@@ -399,6 +421,7 @@ export function AppProvider({ children, userId, initialTemplate, initialResumes,
       content: tbox.content,
       position: { x: 16, y: resume.boxes.length * 80 + 16 },
       size: { ...tbox.size },
+      rotation: tbox.rotation ?? 0,
       linkGroupId: null, // will update below
       createdAt: now(),
       updatedAt: now(),
@@ -462,7 +485,7 @@ export function AppProvider({ children, userId, initialTemplate, initialResumes,
     selectBox, clearSelection,
     addTemplateBox, updateTemplateBox, removeTemplateBox,
     addResume, updateResume, removeResume,
-    addBoxToResume, updateBoxInResume, removeBoxFromResume,
+    addBoxToResume, addGraphicToResume, updateBoxInResume, removeBoxFromResume,
     dropTemplateBoxOnResume, unlinkBoxInResume,
     getLinkGroupForTemplateBox, getLinkGroupById,
   }

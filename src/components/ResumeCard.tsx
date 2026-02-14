@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react'
 import { X, ChevronDown, ChevronUp, Pencil, Check } from 'lucide-react'
 import { useApp } from '@/hooks/useAppState'
-import BoxComponent from '@/components/PopupBox'
+import BoxComponent from '@/components/InputComponent'
 import { cn } from '@/actions/lib/utils'
 import type { Resume } from '@/actions/types'
 
